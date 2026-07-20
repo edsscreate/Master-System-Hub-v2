@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My System Hub — Firebase Cloud</title>
+<style>
+:root{--sky:#8ECAE6;--teal:#209EBB;--navy:#023047;--yellow:#FFB701;--orange:#FC8500;--mist:#F5FBFD;--line:#B9DDE8;--muted:#58727E;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 5% 0,rgba(142,202,230,.35),transparent 20rem),radial-gradient(circle at 100% 0,rgba(255,183,1,.14),transparent 19rem),var(--mist);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}.app{max-width:1160px;margin:auto;padding:28px 16px 46px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px}.brand-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--navy);color:#fff;font-size:22px}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);margin-top:3px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;touch-action:manipulation}.btn.main{background:var(--teal);color:#fff;box-shadow:0 10px 22px rgba(32,158,187,.22)}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.dark{background:var(--navy);color:#fff}.btn:hover{filter:brightness(.97)}
+.hero{position:relative;overflow:hidden;padding:38px 44px;border:1px solid rgba(142,202,230,.75);border-radius:30px;background:linear-gradient(120deg,#fff,#F1FBFC);box-shadow:0 16px 35px rgba(2,48,71,.10)}.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,183,1,.17);right:-105px;top:-150px}.hero>*{position:relative;z-index:1}.tag{font-size:12px;letter-spacing:1px;font-weight:900;color:var(--teal);text-transform:uppercase}.tag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px}.hero h1{max-width:680px;margin:11px 0 9px;font-size:clamp(33px,5vw,60px);line-height:1;letter-spacing:-2px}.hero p{max-width:620px;margin:0;color:var(--muted);font-size:16px;line-height:1.55}.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:23px}.count{font-size:13px;font-weight:bold;color:var(--navy)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:34px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{display:flex;flex-direction:column;min-height:215px;padding:15px;border:1px solid var(--line);border-radius:21px;background:rgba(255,255,255,.95);box-shadow:0 7px 18px rgba(2,48,71,.05);transition:.18s}.card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 25px rgba(2,48,71,.10)}.tile{display:grid;place-items:center;width:65px;height:65px;border:1px solid rgba(2,48,71,.22);border-radius:18px;color:var(--navy);font-size:31px;background:linear-gradient(rgba(2,48,71,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(2,48,71,.055) 1px,transparent 1px),linear-gradient(145deg,#F4FCFD,#DDF2F2);background-size:13px 13px,13px 13px,100% 100%}.card h3{margin:13px 0 0;font-size:16px;line-height:1.16}.card p{min-height:35px;margin:7px 0 12px;color:var(--muted);font-size:12px;line-height:1.4}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:auto}.status{font-size:11px;font-weight:bold;color:#637c87}.status:before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#B8C7CD}.linked .status{color:#277563}.linked .status:before{background:#42A787}.open{border:0;border-radius:9px;padding:8px 10px;background:var(--navy);color:#fff;font-weight:bold;font-size:11px;cursor:pointer}.unlinked .open{background:#708792}
+.tip{display:flex;gap:11px;margin-top:28px;padding:16px 18px;border:1px solid #F0D784;border-radius:17px;background:#FFF9E5;color:#6A5721;font-size:13px;line-height:1.45}.tip span{font-size:21px}.tip b{color:#684900}
+.modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(2,48,71,.64);padding:16px;overflow:auto}.modal.show{display:grid;place-items:center}.modal-card{width:min(780px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 25px 65px rgba(2,48,71,.3)}.modal-head{display:flex;justify-content:space-between;gap:10px;padding:21px;border-bottom:1px solid #E7F0F3}.modal-head h3{margin:0;font-size:21px}.modal-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.4}.x{width:35px;height:35px;border:0;border-radius:10px;background:#EAF7F9;color:var(--navy);font-size:22px;cursor:pointer}.modal-body{padding:20px}.help{margin:0 0 14px;padding:12px;border-radius:12px;background:#EFF9FB;color:#39636F;font-size:12px;line-height:1.45}.editor{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #EEF4F6}.editor label{font-size:13px;font-weight:800}.editor input,.add input,.add select{width:100%;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:10px;outline:0}.editor input:focus,.add input:focus,.add select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(32,158,187,.14)}.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:17px;padding-top:17px;border-top:1px solid #E7F0F3}.add{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:10px;align-items:end;margin-top:15px}.add label{display:block;margin-bottom:4px;color:var(--navy);font-size:11px;font-weight:bold}.custom-title{margin:24px 0 0;font-size:17px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.app{padding:18px 10px 35px}.top small{display:none}.top .btn{padding:10px 12px;font-size:12px}.hero{padding:28px 20px;border-radius:24px}.hero h1{letter-spacing:-1.2px}.hero p{font-size:14px}.hero-actions .btn{width:100%}.count{width:100%;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:205px;padding:12px;border-radius:18px}.tile{width:56px;height:56px;font-size:27px}.card h3{font-size:14px}.card p{min-height:42px;font-size:11px}.section-head{margin-top:26px}.editor{grid-template-columns:1fr;gap:6px}.editor input,.add input,.add select{font-size:16px}.add{grid-template-columns:1fr;gap:9px}.modal{padding:9px}.modal-head,.modal-body{padding-left:16px;padding-right:16px}.actions .btn{flex:1}}
+
+.cloud-status{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}.cloud-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#9fb4bd}.cloud-status.ok:before{background:#42A787}.cloud-status.warn:before{background:#FFB701}.cloud-status.bad:before{background:#E53935}.login-box{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.user-chip{display:none;max-width:240px;padding:9px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-chip.show{display:inline-block}.google{background:#fff!important;color:var(--navy)!important;border:1px solid var(--line)!important}.cloud-note{margin:15px 0 0;padding:12px 14px;border-radius:14px;background:#EFF9FB;border:1px solid var(--line);color:#39636F;font-size:12px;line-height:1.45}.cloud-note b{color:var(--navy)}@media(max-width:700px){.top{align-items:flex-start;flex-wrap:wrap}.login-box{width:100%;justify-content:flex-start}.cloud-status{font-size:11px}}
+
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+  <div class="brand"><div class="brand-icon">▦</div><div><b>My System Hub</b><small>Cloud-saved links with Firebase</small></div></div>
+  <div class="login-box">
+    <span class="cloud-status warn" id="cloudStatus">Checking Firebase</span>
+    <span class="user-chip" id="userChip"></span>
+    <button class="btn secondary google" id="loginBtn">🔐 Sign in with Google</button>
+    <button class="btn secondary" onclick="openManager()">⚙ Manage Links</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="tag">Master File</div>
+  <h1>Build your business system.</h1>
+  <p>Keep your trackers, planners, receipts, and event tools in one organized page. Add the link for every file once, then open it anytime.</p>
+  <div class="hero-actions"><button class="btn main" onclick="openManager()">Add / Update Tool Links</button><span class="count" id="count">0 linked tools</span></div>
+</section>
+<section><div class="section-head"><div><h2>Your Templates & Systems</h2><p>Click a card after you add its link.</p></div></div><div class="grid" id="grid"></div></section>
+<div class="tip"><span>💡</span><div><b>Saan ilalagay ang link?</b> Tap <b>Manage Links</b>, paste mo lang ang GitHub Pages / website link ng bawat HTML file, then tap <b>Save Links</b>. Kapag naka-login sa Google, naka-save ito sa Firebase cloud at makikita mo sa ibang device.</div></div>
+</main>
+
+<div class="modal" id="modal">
+ <div class="modal-card">
+  <div class="modal-head"><div><h3>Manage your tool links</h3><p>Paste the public URL of each HTML app here. Example: <b>https://edralene.github.io/your-folder/receipt.html</b></p></div><button class="x" onclick="closeManager()">×</button></div>
+  <div class="modal-body">
+   <p class="help">Tip: Para sa GitHub Pages, upload mo muna ang HTML file sa GitHub repo. Pag live na, copy the page URL then paste it below.</p><div class="cloud-note"><b>Cloud Save:</b> Sign in with Google first. After clicking Save Links, your tool links will be saved to Firebase under your account.</div>
+   <div id="editors"></div>
+   <div class="actions"><button class="btn secondary" onclick="resetAll()">Reset Links</button><button class="btn main" onclick="saveLinks()">Save Links</button></div>
+   <h3 class="custom-title">Add a custom tool</h3>
+   <p style="color:var(--muted);font-size:12px;margin:5px 0 0">For any new HTML app you make later.</p>
+   <div class="add">
+    <div><label>Tool name</label><input id="newTitle" placeholder="Example: Booking Tracker"></div>
+    <div><label>Category / icon</label><select id="newIcon"><option value="📋">Planner</option><option value="📈">Sales</option><option value="📦">Inventory</option><option value="💳">Finance</option><option value="🎉">Event</option><option value="📄">Document</option></select></div>
+    <div><label>Link (optional)</label><input id="newLink" placeholder="https://..."></div>
+    <button class="btn dark" onclick="addTool()">Add Tool</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBCsTb2ThQT9wpUbCwFJtNPu6xarab3zsk",
+  authDomain: "master-system-hub.firebaseapp.com",
+  projectId: "master-system-hub",
+  storageBucket: "master-system-hub.firebasestorage.app",
+  messagingSenderId: "782396160506",
+  appId: "1:782396160506:web:52c35689f18a9eb992cc43",
+  measurementId: "G-XTF4EB67VL"
+};
+
+const KEY="edss_master_hub_v1";
+const defaults=[
+{id:"sales",title:"Sales & Budget",desc:"Track sales, income, expenses, and savings.",icon:"📈",link:""},
+{id:"inventory",title:"Inventory Tracker",desc:"Monitor stocks and see items that are running low.",icon:"📦",link:""},
+{id:"expenses",title:"Expenses Tracker",desc:"Record business or personal expenses clearly.",icon:"💳",link:""},
+{id:"utang",title:"Utang Tracker",desc:"Track payments, balances, and people who owe you.",icon:"💰",link:""},
+{id:"receipt",title:"Acknowledgement Receipt",desc:"Create and save your online-generated receipt.",icon:"📄",link:""},
+{id:"kpi",title:"KPI Management",desc:"Monitor team tasks, workload, and performance.",icon:"📊",link:""},
+{id:"survey",title:"Satisfaction Survey",desc:"Collect ratings and feedback from clients.",icon:"⭐",link:""},
+{id:"borrowed",title:"Borrowed Items",desc:"Track event items that were borrowed and returned.",icon:"🔁",link:""},
+{id:"wedding",title:"Wedding Planner",desc:"Budget, checklist, suppliers, and guest tracking.",icon:"💍",link:""},
+{id:"birthday",title:"18th Birthday Planner",desc:"Checklist, budget, traditions, and event plan.",icon:"🎂",link:""},
+{id:"grading",title:"Grading System",desc:"Record subjects, scores, and student progress.",icon:"🎓",link:""},
+{id:"events",title:"Events & Booking",desc:"Organize client events, details, and schedules.",icon:"🎉",link:""}
+];
+let app, auth, db, provider, currentUser=null, unsubscribeHub=null, savingCloud=false;
+let state=loadLocal();
+function copy(v){return JSON.parse(JSON.stringify(v))}
+function mergeWithDefaults(tools){const map=new Map((Array.isArray(tools)?tools:[]).map(t=>[t.id,t]));const merged=copy(defaults).map(d=>({...d,...(map.get(d.id)||{})}));const custom=(Array.isArray(tools)?tools:[]).filter(t=>!defaults.some(d=>d.id===t.id));return[...merged,...custom]}
+function loadLocal(){try{let v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.tools)){v.tools=mergeWithDefaults(v.tools);return v}}catch(e){}return{tools:copy(defaults)}}
+function saveLocal(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function cloudStatus(text,kind="warn"){const el=document.getElementById("cloudStatus");el.textContent=text;el.className="cloud-status "+kind}
+function render(){const linked=state.tools.filter(x=>x.link&&x.link.trim()).length;document.getElementById("count").textContent=`${linked} linked tool${linked===1?"":"s"}`;document.getElementById("grid").innerHTML=state.tools.length?state.tools.map(t=>{let yes=!!(t.link&&t.link.trim());return `<article class="card ${yes?"linked":"unlinked"}"><div class="tile">${esc(t.icon||"📄")}</div><h3>${esc(t.title)}</h3><p>${esc(t.desc||"Custom tool")}</p><div class="card-bottom"><span class="status">${yes?"Link ready":"Add link"}</span><button class="open" onclick="go('${t.id}')">${yes?"Open ↗":"Set Link"}</button></div></article>`}).join(""):`<div class="empty">No tools yet. Tap Manage Links to add one.</div>`;if(document.getElementById("modal").classList.contains("show"))edit()}
+function openManager(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden";edit()}
+function closeManager(){document.getElementById("modal").classList.remove("show");document.body.style.overflow=""}
+function edit(){document.getElementById("editors").innerHTML=state.tools.map(t=>`<div class="editor"><label>${esc(t.title)}</label><input data-id="${t.id}" value="${esc(t.link||"")}" placeholder="Paste your app link here"></div>`).join("")}
+async function saveCloud(){if(!currentUser){cloudStatus("Saved locally only","warn");return}savingCloud=true;cloudStatus("Saving to Firebase...","warn");try{await setDoc(doc(db,"userHubs",currentUser.uid),{tools:state.tools,updatedAt:serverTimestamp(),updatedBy:currentUser.email||""},{merge:true});cloudStatus("Saved to Firebase","ok")}catch(error){cloudStatus("Cloud save failed","bad");alert("Hindi nasave sa Firebase: "+(error.message||error))}finally{savingCloud=false}}
+async function saveLinks(){document.querySelectorAll("#editors input").forEach(i=>{let t=state.tools.find(x=>x.id===i.dataset.id);if(t)t.link=i.value.trim()});saveLocal();render();await saveCloud();closeManager()}
+function go(id){let t=state.tools.find(x=>x.id===id);if(!t)return;if(!t.link){openManager();setTimeout(()=>{let i=document.querySelector(`[data-id="${id}"]`);if(i){i.focus();i.scrollIntoView({behavior:"smooth",block:"center"})}},50);return}let url=t.link.trim();if(!/^https?:\/\//i.test(url))url="https://"+url;window.open(url,"_blank","noopener")}
+async function addTool(){let title=document.getElementById("newTitle").value.trim();if(!title){document.getElementById("newTitle").focus();return}state.tools.push({id:"c"+Date.now(),title,desc:"Custom tool added to your master file.",icon:document.getElementById("newIcon").value,link:document.getElementById("newLink").value.trim()});saveLocal();document.getElementById("newTitle").value="";document.getElementById("newLink").value="";render();edit();await saveCloud()}
+async function resetAll(){if(confirm("Reset all saved links and remove custom tools?")){state={tools:copy(defaults)};saveLocal();render();edit();await saveCloud()}}
+function listenHub(user){if(unsubscribeHub)unsubscribeHub();unsubscribeHub=onSnapshot(doc(db,"userHubs",user.uid),snap=>{if(savingCloud)return;if(snap.exists()){const data=snap.data();if(Array.isArray(data.tools)){state={tools:mergeWithDefaults(data.tools)};saveLocal();render();cloudStatus("Synced with Firebase","ok")}}else{saveCloud()}},error=>{cloudStatus("Cloud sync error","bad");alert("Firebase sync error: "+(error.message||error))})}
+async function signIn(){try{await signInWithPopup(auth,provider)}catch(error){if(error.code==="auth/popup-blocked"||error.code==="auth/popup-closed-by-user"){await signInWithRedirect(auth,provider)}else{alert("Login failed: "+(error.message||error))}}}
+async function signOutUser(){await signOut(auth)}
+function initFirebase(){try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});getRedirectResult(auth).catch(()=>{});onAuthStateChanged(auth,user=>{currentUser=user;const chip=document.getElementById("userChip");const login=document.getElementById("loginBtn");if(user){chip.textContent=user.email||"Signed in";chip.classList.add("show");login.textContent="Sign out";login.onclick=signOutUser;cloudStatus("Connected to Firebase","ok");listenHub(user)}else{if(unsubscribeHub)unsubscribeHub();chip.classList.remove("show");chip.textContent="";login.textContent="🔐 Sign in with Google";login.onclick=signIn;cloudStatus("Sign in to cloud save","warn");render()}})}catch(error){cloudStatus("Firebase setup error","bad");alert("Firebase setup error: "+(error.message||error))}}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeManager()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeManager()});window.openManager=openManager;window.closeManager=closeManager;window.saveLinks=saveLinks;window.go=go;window.addTool=addTool;window.resetAll=resetAll;render();initFirebase();
+</script>
+</body></html>
